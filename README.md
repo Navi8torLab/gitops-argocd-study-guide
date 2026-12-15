@@ -49,14 +49,9 @@ kubectl get nodes
 python3 scripts/set-repo-url.py https://github.com/YOUR-USERNAME/gitops-argocd-study-guide.git
 ```
 
-Create an empty GitHub repository with that name (public for simplest lab, or private with repository credentials configured). Push the edited files before bootstrapping:
+Install and bootstrap Argo CD
 
 ```bash
-git init -b main
-git add .
-git commit -m "Initial GitOps lab"
-git remote add origin https://github.com/YOUR-USERNAME/gitops-argocd-study-guide.git
-git push -u origin main
 make install
 kubectl -n argocd get pods -w
 ```
