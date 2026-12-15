@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helm-web
+  namespace: argocd
+spec:
+  project: lab
+  source:
+    repoURL: https://github.com/YOUR-USERNAME/gitops-argocd-study-guide.git
+    targetRevision: main
+    path: applications/helm-web
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops-helm
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true

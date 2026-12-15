@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: lab
+  namespace: argocd
+spec:
+  sourceRepos:
+  - https://github.com/YOUR-USERNAME/gitops-argocd-study-guide.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: gitops-dev
+  - server: https://kubernetes.default.svc
+    namespace: gitops-prod
+  - server: https://kubernetes.default.svc
+    namespace: gitops-helm
+  - server: https://kubernetes.default.svc
+    namespace: gitops-set-dev
+  - server: https://kubernetes.default.svc
+    namespace: gitops-set-prod
+  clusterResourceWhitelist:
+  - group: ''
+    kind: Namespace
+  namespaceResourceWhitelist:
+  - group: apps
+    kind: Deployment
+  - group: ''
+    kind: Service
+  - group: ''
+    kind: ConfigMap

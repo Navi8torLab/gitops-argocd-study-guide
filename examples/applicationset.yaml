@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: web-environments
+  namespace: argocd
+spec:
+  generators:
+  - list:
+      elements:
+      - env: dev
+      - env: prod
+  template:
+    metadata:
+      name: set-{{env}}
+    spec:
+      project: lab
+      source:
+        repoURL: https://github.com/YOUR-USERNAME/gitops-argocd-study-guide.git
+        targetRevision: main
+        path: applications/web/overlays/{{env}}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: gitops-set-{{env}}
+      syncPolicy:
+        syncOptions:
+        - CreateNamespace=true
